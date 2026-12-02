@@ -254,3 +254,19 @@
 
 - Eklenen: **292**, toplam **846**, dolu gün **316 / 366**, boş **50**
 - Elle silinen tekrarlar: 01-20 1918 "İmroz Deniz Muharebesi (1918) yapıldı.", 01-21 1774 "I. Abdülhamid Osmanlı padişahı ve İslam halifesi oldu.", 02-09 1640 "İbrahim Osmanlı tahtına çıktı.", 05-29 1453 "İstanbul'un Fethi sona erdi.", 08-29 1526 "Mohaç Muharebesi yapıldı.", 09-12 1683 "Kahlenberg Muharebesi sona erdi."
+
+# 5. adım: kalan boş günler – tr.wikipedia Osmanlı dönemi kayıtları (02.12.2026)
+
+- Eklenen: **69**, toplam **909**, dolu gün **352 / 366**, boş **14**
+
+## Hâlâ boş
+
+02-07, 02-22, 02-29, 04-11, 06-06, 06-10, 06-12, 06-30, 07-30, 08-14, 09-06, 11-26, 12-12, 12-14
+
+# 5. adım: kalan boş günler – tr.wikipedia Osmanlı dönemi kayıtları (02.12.2026)
+
+- Eklenen: **3**, toplam **912**, dolu gün **353 / 366**, boş **13**
+
+## Hâlâ boş
+
+02-07, 02-22, 02-29, 04-11, 06-10, 06-12, 06-30, 07-30, 08-14, 09-06, 11-26, 12-12, 12-14

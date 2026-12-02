@@ -21,7 +21,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 TB = 'data/tarihte_bugun'
 P = TB + '/parts_islam'
 OSM = re.compile(r"osmanlı|padişah|\bsultan|fetih|fethi|fethetti|kuşatma|muharebe|savaş|antlaşma|sadrazam|yeniçeri|selçuklu|tahta çıktı|şehzade|kanuni|yavuz|fatih", re.I)
-BAD = re.compile(r"atatürk|cumhuriyet|tbmm|kemal|izmir'in kurtuluşu|kurtuluş savaşı|ermeni|soykırım|katliam|tehcir|türkiye|isyan|ayaklanma|baskın|imha|manastırı", re.I)
+BAD = re.compile(r"atatürk|cumhuriyet|tbmm|mustafa kemal|izmir'in kurtuluşu|kurtuluş savaşı|ermeni|soykırım|katliam|tehcir|türkiye|isyan|ayaklanma|baskın|imha|manastırı", re.I)
 MON = B.MON['tr']
 
 
@@ -219,3 +219,66 @@ def merge_dolu():
 
 if __name__ == '__main__' and sys.argv[1:2] == ['--dolu']:
     merge_dolu()
+
+
+# 2026-12-02 (owner: "2 Aralık'tan başlamalısın"): kalan BOŞ günler – tr.wikipedia "Tarihte bugün" içinden Osmanlı dönemi
+# (yıl <= 1922, metinde Osmanlı/Türk/İstanbul … geçen) olay, doğum, vefat; bağlı makalede tam tarih yoksa YAZILMAZ.
+CTX_OSM = re.compile(r"osmanlı|\btürk|istanbul|dersaadet|padişah|\bsultan|sadrazam|\bpaşa|şeyhülislam|kırım hanı|tatar|boşnak|arnavut", re.I)
+
+
+def resolve(titles):  # yönlendirme sayfası -> asıl makale ("Namık Kemal" bir yönlendirme)
+    out = {}
+    for i in range(0, len(titles), 50):
+        r = B.api('tr', {'action': 'query', 'redirects': 1, 'titles': '|'.join(titles[i:i + 50])})
+        for x in r.get('query', {}).get('redirects', []): out[x['from']] = x['to']
+    return out
+
+
+def fill_rest():
+    cur = json.load(open(TB + '/islam_tr.json', encoding='utf-8'))
+    import subprocess  # hedef: 4. adımdan sonra (git HEAD~?) boş olan 50 gün = dosyadaki ilk "boş" listesi
+    base = json.loads(subprocess.run(['git', 'show', 'be5cbe7:' + TB + '/islam_tr.json'], capture_output=True, text=True, encoding='utf-8').stdout)
+    empty = sorted(k for k, v_ in base.items() if not v_)
+    noise = B.RULES['tr'][2]
+    n = 0
+    for k in empty:
+        m, d = map(int, k.split('-'))
+        cands = []
+        for kind, typ in (('events', 'olay'), ('births', 'dogum'), ('deaths', 'vefat')):
+            for x in B.http(f'https://api.wikimedia.org/feed/v1/wikipedia/tr/onthisday/{kind}/{m:02d}/{d:02d}').get(kind, []):
+                text, y = (x.get('text') or '').strip(), x.get('year')
+                if not isinstance(y, int) or y > 1922 or not CTX_OSM.search(text) or BAD.search(text) or noise.search(text): continue
+                if typ != 'olay':
+                    mm = re.search(r'\((?:d|ö)\.\s*(\d{3,4})', text)  # kişi Osmanlı döneminde yaşamış olmalı
+                    if typ == 'dogum' and y > 1900: continue
+                pages = [p['titles']['normalized'] for p in x.get('pages', []) if p.get('titles')]
+                cands.append({'year': y, 'text': text, 'type': typ, 'pages': pages})
+        titles = sorted({p for c in cands for p in c['pages']})
+        red = resolve(titles) if titles else {}
+        for c in cands: c['pages'] = [red.get(p, p) for p in c['pages']]
+        titles = sorted({p for c in cands for p in c['pages']})
+        lens = B.page_info('tr', titles) if titles else {}
+        texts = {}
+        small = [t for t in titles if 0 < lens.get(t, 0) <= B.MAX_LEN]
+        for i in range(0, len(small), 10): texts.update(B.page_text('tr', small[i:i + 10]))
+        for c in cands:
+            ph = B.phrases('tr', d, m, c['year'])
+            src = next((p for p in c['pages'] if any(f in texts.get(p, '') for f in ph)), None)
+            if not src or any(o['year'] == str(c['year']) and o['src'] == src for o in cur[k]): continue
+            cur[k].append({'year': str(c['year']), 'text': c['text'], 'type': c['type'], 'src': src,
+                           'url': 'https://tr.m.wikipedia.org/wiki/' + urllib.parse.quote(src.replace(' ', '_')),
+                           'kaynak': 'tr.wikipedia', 'konu': 'osmanli'}); n += 1
+        print(k, len(cur[k]), flush=True)
+    order = {'olay': 0, 'vefat': 1, 'dogum': 2}
+    for k in cur:
+        cur[k].sort(key=lambda e: (order[e['type']], int(e['year']) if e['year'].lstrip('-').isdigit() else 0))
+    with open(TB + '/islam_tr.json', 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(cur, f, ensure_ascii=False, separators=(',', ':'))
+    emp = [k for k, v_ in cur.items() if not v_]; total = sum(len(v_) for v_ in cur.values())
+    with open(TB + '/islam_tr_rapor.md', 'a', encoding='utf-8', newline='\n') as f:
+        f.write(f'\n# 5. adım: kalan boş günler – tr.wikipedia Osmanlı dönemi kayıtları (02.12.2026)\n\n- Eklenen: **{n}**, toplam **{total}**, dolu gün **{366 - len(emp)} / 366**, boş **{len(emp)}**\n\n## Hâlâ boş\n\n{", ".join(emp)}\n')
+    print('REST eklendi', n, 'toplam', total, 'dolu', 366 - len(emp), 'boş', len(emp), emp)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--rest']:
+    fill_rest()
