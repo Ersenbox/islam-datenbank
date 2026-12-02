@@ -181,3 +181,41 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == '--fetch': fetch()
     elif a and a[0] == '--merge': merge()
+
+
+# 2026-12-02 (owner: "dolu günlere de ekle"): Osmanlı kayıtları (A + B/C) DOLU günlere de; zaten olan / elle silinen tekrar eklenmez
+SKIP = {('02-19', '1915', 'Çanakkale Savaşı deniz harekâtları başladı.'), ('07-14', '1683', 'Kahlenberg Muharebesi başladı.'),
+        ('08-05', '1916', 'Romani Muharebesi sona erdi.')}
+SKIP |= set([('01-20', '1918', 'İmroz Deniz Muharebesi (1918) yapıldı.'), ('01-21', '1774', 'I. Abdülhamid Osmanlı padişahı ve İslam halifesi oldu.'), ('02-09', '1640', 'İbrahim Osmanlı tahtına çıktı.'), ('05-29', '1453', "İstanbul'un Fethi sona erdi."), ('08-29', '1526', 'Mohaç Muharebesi yapıldı.'), ('09-12', '1683', 'Kahlenberg Muharebesi sona erdi.')])  # 02.12. ikinci elle tekrar temizliği
+
+
+def merge_dolu():
+    cur = json.load(open(TB + '/islam_tr.json', encoding='utf-8'))
+    def has(k, y, src, text):
+        return (k, y, text) in SKIP or any(o['year'] == y and (o['src'] == src or o['text'] == text or src in o['text']) for o in cur[k])
+    n = 0
+    old = json.load(open(TB + '/tr.json', encoding='utf-8'))
+    for k, arr in old.items():
+        for e in arr:
+            y = int(e['year']) if e['year'].lstrip('-').isdigit() else 9999
+            if e.get('cat') == 'TR' and y <= 1922 and OSM.search(e['text']) and not BAD.search(e['text']) and not has(k, e['year'], e['src'], e['text']):
+                cur[k].append({'year': e['year'], 'text': e['text'], 'type': 'olay', 'src': e['src'], 'url': e['url'], 'kaynak': 'tr.wikipedia', 'konu': 'osmanli'}); n += 1
+    for c in json.load(open(P + '/osm_wikidata.json', encoding='utf-8')):
+        k, y, t = c['day'], str(c['year']), text_of(c)
+        if (c['kind'] != 'sultan' and BAD.search(c['src'])) or has(k, y, c['src'], t): continue
+        cur[k].append({'year': y, 'text': t, 'type': c['type'], 'src': c['src'],
+                       'url': 'https://tr.m.wikipedia.org/wiki/' + urllib.parse.quote(c['src'].replace(' ', '_')),
+                       'kaynak': 'wikidata + tr.wikipedia', 'konu': 'osmanli'}); n += 1
+    order = {'olay': 0, 'vefat': 1, 'dogum': 2}
+    for k in cur:
+        cur[k].sort(key=lambda e: (order[e['type']], int(e['year']) if e['year'].lstrip('-').isdigit() else 0))
+    with open(TB + '/islam_tr.json', 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(cur, f, ensure_ascii=False, separators=(',', ':'))
+    emp = [k for k, v_ in cur.items() if not v_]; total = sum(len(v_) for v_ in cur.values())
+    with open(TB + '/islam_tr_rapor.md', 'a', encoding='utf-8', newline='\n') as f:
+        f.write(f'\n# 4. adım: Osmanlı kayıtları dolu günlere de (02.12.2026)\n\n- Eklenen: **{n}**, toplam **{total}**, dolu gün **{366 - len(emp)} / 366**, boş **{len(emp)}**\n')
+    print('DOLU eklendi', n, 'toplam', total, 'dolu', 366 - len(emp), 'boş', len(emp))
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--dolu']:
+    merge_dolu()

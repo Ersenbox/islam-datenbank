@@ -88,7 +88,8 @@ def wrap(d, text, f, maxw):
 
 def pick(entries):
     pr = {'olay': 0, 'vefat': 1, 'dogum': 2}
-    sel = sorted(entries, key=lambda e: (pr[e['type']], 0 if e.get('konu') == 'islam' else 1))[:4]
+    # 2026-12-02: dini (konu islam) kayıtlar önce, sonra Osmanlı olayları
+    sel = sorted(entries, key=lambda e: (0 if e.get('konu') == 'islam' else 1, pr[e['type']]))[:4]
     return sorted(sel, key=lambda e: int(e['year']) if e['year'].lstrip('-').isdigit() else 0)
 
 
@@ -127,7 +128,7 @@ def card(bg, logo, m, d, entries):
         if i < len(blocks) - 1:
             y += 20; dr.line([(W // 2 - 90, y), (W // 2 + 90, y)], fill=(212, 175, 55), width=1); y += 28
     if len(entries) > len(sel):
-        center(H - 270, f'+{len(entries) - len(sel)} kayıt daha · İslam penceresinde', font('segoeui.ttf', 30), SOFT)
+        center(H - 270, f'+{len(entries) - len(sel)} kayıt daha', font('segoeui.ttf', 30), SOFT)
     center(H - 190, 'Kaynak: Vikipedi', font('segoeui.ttf', 32), SOFT)
     center(H - 140, 'mykiezberlin.com · İslam', font('segoeuib.ttf', 34), GOLD2)
     return im
