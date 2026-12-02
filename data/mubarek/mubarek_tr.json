@@ -1,0 +1,150 @@
+{
+  "_info": "2026-12-02 (sahibi 'UYGULA'): Mübarek gün kartlarının metinleri. Kendi cümlelerimizle, Diyanet İşleri Başkanlığı'nın dini günler bilgisi, Kur'an-ı Kerim ve hadis kaynaklarına dayanarak yazıldı (kopya değil). Tarihler: data/hicri/diyanet_takvim.json (Diyanet). Admin panelinden düzeltilebilir.",
+  "kaynak": "https://vakithesaplama.diyanet.gov.tr/dinigunler.php",
+  "gunler": {
+    "uc_aylar": {
+      "ad": "Üç Ayların Başlangıcı",
+      "gece": false,
+      "tebrik": "Üç aylarınız hayırlı olsun",
+      "nedir": "Bugün Hicri takvimde Recep ayının ilk günü. Recep, Şâban ve Ramazan aylarına birlikte \"üç aylar\" denir. Peygamber Efendimiz'in bu aylar girince \"Allah'ım, Recep ve Şâban'ı bize bereketli kıl, bizi Ramazan'a ulaştır\" diye dua ettiği rivayet edilir. Regaib, Miraç ve Berat kandilleri ile Kadir Gecesi bu aylardadır.",
+      "manevi": "Üç aylar, Ramazan'a hazırlık dönemidir. Tövbe ve istiğfar, kaza namazları, nafile oruç, sadaka ve Kur'an okumak için güzel bir fırsattır. Kırgın olduğumuz kimselerle barışmak, kalbi Ramazan'a hazırlamak bu ayların en güzel hediyesidir.",
+      "url": "https://tr.wikipedia.org/wiki/%C3%9C%C3%A7_aylar"
+    },
+    "regaib": {
+      "ad": "Regaib Kandili",
+      "gece": true,
+      "tebrik": "Kandiliniz mübarek olsun",
+      "nedir": "Regaib Kandili, Recep ayının ilk Cuma gecesidir; yani Perşembe'yi Cuma'ya bağlayan gece. \"Regaib\" kelimesi \"rağbet edilen, değerli ihsan ve bağış\" anlamına gelir. Üç ayların ilk kandilidir ve bu mübarek dönemin müjdecisi kabul edilir.",
+      "manevi": "Bu gece Allah'ın rahmetine ve bağışına yönelme gecesidir. Namaz kılmak, Kur'an okumak, dua ve tövbe etmek, salavat getirmek tavsiye edilir. Anne babayı, akrabaları ve uzaktaki sevdiklerimizi arayıp dua istemek de güzel bir gelenektir.",
+      "url": "https://tr.wikipedia.org/wiki/Regaib_Kandili"
+    },
+    "mirac": {
+      "ad": "Miraç Kandili",
+      "gece": true,
+      "tebrik": "Kandiliniz mübarek olsun",
+      "nedir": "Recep ayının 27. gecesi. Hz. Muhammed (s.a.v.) bir gece Mekke'deki Mescid-i Haram'dan Kudüs'teki Mescid-i Aksâ'ya götürüldü (İsrâ), oradan da semaya yükseltildi (Miraç). Kur'an bu yolculuğu İsrâ sûresinin ilk âyetinde anlatır. Bu gece beş vakit namaz farz kılındı ve Bakara sûresinin son âyetleri bildirildi.",
+      "manevi": "Namaz, bu gecenin en büyük hediyesidir; \"namaz müminin miracıdır\" sözü bunu anlatır. Bu gece namazlarımızı gözden geçirmek, kaza namazı kılmak, Bakara sûresinin son iki âyetini okumak ve Kudüs ile Mescid-i Aksâ için dua etmek güzeldir.",
+      "url": "https://tr.wikipedia.org/wiki/Mira%C3%A7"
+    },
+    "berat": {
+      "ad": "Berat Kandili",
+      "gece": true,
+      "tebrik": "Kandiliniz mübarek olsun",
+      "nedir": "Şâban ayının 15. gecesi, yani 14'ünü 15'ine bağlayan gece. \"Berat\" kelimesi \"kurtuluş, temize çıkma, aklanma\" anlamına gelir. Müslümanlar bu geceyi Allah'ın affına ve bağışlamasına özellikle yöneldikleri bir gece olarak ihya eder. Ramazan'a yaklaşık iki hafta kala gelir.",
+      "manevi": "Bağışlanma dileme gecesidir: tövbe, istiğfar, namaz, Kur'an ve dua. Affedilmeyi isteyen kişinin önce kendisinin affetmesi gerekir; kırgınlıkları gidermek, helallik istemek ve kul hakkını ödemek bu gecenin ruhuna uygundur.",
+      "url": "https://tr.wikipedia.org/wiki/Berat_Kandili"
+    },
+    "ramazan_bas": {
+      "ad": "Ramazan'ın İlk Günü",
+      "gece": false,
+      "tebrik": "Hayırlı Ramazanlar",
+      "nedir": "Bugün Ramazan orucunun ilk günü. Kur'an-ı Kerim'in indirilmeye başlandığı bu ay, Bakara sûresi 183–185. âyetlerle oruç ayı olarak bildirildi. Ramazan orucu, Hicret'in 2. yılında farz kılındı ve İslam'ın beş şartından biridir. Dün akşam ilk teravih namazı kılındı.",
+      "manevi": "Ramazan; sabır, şükür ve paylaşma ayıdır. Oruç sadece aç kalmak değil, dili, gözü ve kalbi de kötülükten korumaktır. Teravih, mukabele, iftar sofralarını paylaşmak, fitre ve zekât bu ayın bereketini artırır.",
+      "url": "https://tr.wikipedia.org/wiki/Ramazan"
+    },
+    "kadir": {
+      "ad": "Kadir Gecesi",
+      "gece": true,
+      "tebrik": "Kadir Geceniz mübarek olsun",
+      "nedir": "Kur'an-ı Kerim'in indirilmeye başlandığı gece. Kadr sûresi bu geceyi \"bin aydan daha hayırlı\" olarak anlatır. Kesin tarihi bildirilmemiştir; Peygamberimiz onu Ramazan'ın son on gecesinde aramayı tavsiye etmiştir. Türkiye'de ve Diyanet takviminde Ramazan'ın 27. gecesi Kadir Gecesi olarak ihya edilir.",
+      "manevi": "Bu gece namaz, Kur'an, tövbe ve dua ile geçirilir. Hz. Âişe'nin sorusu üzerine Peygamberimiz'in öğrettiği dua: \"Allah'ım, sen affedicisin, affetmeyi seversin, beni de affet.\" Bu gece için kalpten edilen her dua değerlidir.",
+      "url": "https://tr.wikipedia.org/wiki/Kadir_Gecesi"
+    },
+    "ramazan_arefe": {
+      "ad": "Ramazan Bayramı Arefesi",
+      "gece": false,
+      "tebrik": "Yarın bayram",
+      "nedir": "Ramazan ayının son günü, bayramdan bir önceki gün. Arefe, \"bayramın arifesi\" demektir. Fitre (sadaka-i fıtr), bayram namazından önce ihtiyaç sahiplerine ulaşmış olmalıdır. Pek çok ailede bugün kabir ziyareti yapılır, bayram hazırlıkları tamamlanır.",
+      "manevi": "Ramazan'ı uğurlarken bir muhasebe günü: tutulan oruçlar, okunan Kur'an, verilen sadakalar için şükür ve kabulü için dua. Fitresini henüz vermeyenler için son fırsattır. Yalnız kalanları bayrama davet etmeyi unutmayalım.",
+      "url": "https://tr.wikipedia.org/wiki/Arefe"
+    },
+    "ramazan_1": {
+      "ad": "Ramazan Bayramı · 1. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Ramazan Bayramı (Îdü'l-Fıtr), bir ay süren oruç ibadetinin sevinciyle kutlanır. Şevval ayının ilk günüdür ve Hicret'in 2. yılından beri kutlanmaktadır. Sabah, güneş doğduktan bir süre sonra camilerde bayram namazı kılınır. Bayram namazından önce tatlı bir şey yemek sünnettir.",
+      "manevi": "Bayram, barışma ve sevindirme günüdür. Bayram namazı, büyüklerin elini öpmek, çocukları sevindirmek, küslükleri bitirmek bu günün güzellikleridir. Berlin'de uzaktaki aileyi aramak, komşuya bir tabak tatlı götürmek de bayramın parçasıdır.",
+      "url": "https://tr.wikipedia.org/wiki/Ramazan_Bayram%C4%B1"
+    },
+    "ramazan_2": {
+      "ad": "Ramazan Bayramı · 2. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Ramazan Bayramı'nın ikinci günü. Bayram üç gün kutlanır; bu günler akraba ve komşu ziyaretleri ile geçer. İslam'da akrabalık bağlarını gözetmeye \"sıla-i rahim\" denir ve Peygamberimiz bunu bereketin ve uzun ömrün vesilesi olarak anlatmıştır.",
+      "manevi": "Bugün sıla-i rahim günü olsun: akrabaları, yaşlıları, hastaları ve yalnız yaşayan komşuları ziyaret etmek ya da aramak. Bir telefon, bir ziyaret ya da küçük bir hediye; bayramın sevinci paylaşıldıkça büyür.",
+      "url": "https://tr.wikipedia.org/wiki/Ramazan_Bayram%C4%B1"
+    },
+    "ramazan_3": {
+      "ad": "Ramazan Bayramı · 3. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Ramazan Bayramı'nın üçüncü ve son günü. Bayramdan sonra Şevval ayında altı gün oruç tutmak sünnettir; Peygamberimiz, Ramazan'ı tutup ardından Şevval'den altı gün oruç tutanın bütün yılı oruçlu geçirmiş gibi sevap alacağını bildirmiştir.",
+      "manevi": "Ramazan'da kazanılan güzel alışkanlıkları bırakmamak: namaz, Kur'an, sadaka ve güzel ahlak. Bayramın son gününde hâlâ ziyaret edilmemiş biri varsa, bugün onun günü olsun.",
+      "url": "https://tr.wikipedia.org/wiki/Ramazan_Bayram%C4%B1"
+    },
+    "kurban_arefe": {
+      "ad": "Kurban Bayramı Arefesi",
+      "gece": false,
+      "tebrik": "Yarın bayram",
+      "nedir": "Zilhicce ayının 9. günü. Hacılar bugün Arafat'ta vakfe yapar; haccın en önemli rüknü budur. Peygamberimiz Veda Hutbesi'ni de Hicret'in 10. yılında bu gün Arafat'ta irad etmiştir. Teşrik tekbirleri bugün sabah namazından itibaren her farz namazdan sonra getirilmeye başlanır.",
+      "manevi": "Hacı olmayanlar için arefe günü orucu sünnettir. Dua, tövbe ve tekbir günüdür: \"Allâhu ekber, Allâhu ekber, lâ ilâhe illallâhu vallâhu ekber, Allâhu ekber ve lillâhi'l-hamd.\" Hacılar ve tüm ümmet için dua edelim.",
+      "url": "https://tr.wikipedia.org/wiki/Arefe"
+    },
+    "kurban_1": {
+      "ad": "Kurban Bayramı · 1. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Kurban Bayramı (Îdü'l-Adhâ), Hz. İbrahim'in Allah'a teslimiyetini hatırlatır: oğlu Hz. İsmail'in yerine bir koç gönderilmişti (Sâffât sûresi 102–107). Zilhicce'nin 10. günüdür. Sabah bayram namazı kılınır, ardından kurbanlar kesilmeye başlanır.",
+      "manevi": "Kurban, Allah'a yakınlaşmak ve paylaşmak demektir. Etin bir kısmını ihtiyaç sahiplerine, bir kısmını akraba ve komşulara vermek gelenektir. Almanya'da kurban kesimi yasal kurallara bağlıdır; vekâletle kurban, güvenilir kurumlar aracılığıyla verilebilir.",
+      "url": "https://tr.wikipedia.org/wiki/Kurban_Bayram%C4%B1"
+    },
+    "kurban_2": {
+      "ad": "Kurban Bayramı · 2. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Kurban Bayramı'nın ikinci günü, Zilhicce'nin 11. günü. Kurban, bayramın ilk üç gününde kesilebilir. Teşrik tekbirleri her farz namazdan sonra getirilmeye devam eder. Hacılar bu günlerde Mina'da şeytan taşlama görevini yerine getirir.",
+      "manevi": "Bayram ziyaretleri ve paylaşma günü: akrabaları, yaşlıları ve hastaları ziyaret etmek, kurban etini ihtiyaç sahiplerine ulaştırmak. Kurbanın Allah'a ulaşan şey eti ya da kanı değil, takvâdır (Hac sûresi 37).",
+      "url": "https://tr.wikipedia.org/wiki/Kurban_Bayram%C4%B1"
+    },
+    "kurban_3": {
+      "ad": "Kurban Bayramı · 3. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Kurban Bayramı'nın üçüncü günü, Zilhicce'nin 12. günü. Kurban kesmenin son günüdür: kurban bu günün akşamı güneş batana kadar kesilebilir. Teşrik tekbirleri devam eder.",
+      "manevi": "Henüz kurbanını veremeyenler için son gün. Bayramda ziyaret edilemeyenleri aramak, gönül almak ve bayram sevincini çocuklarla paylaşmak için de güzel bir gün.",
+      "url": "https://tr.wikipedia.org/wiki/Kurban_Bayram%C4%B1"
+    },
+    "kurban_4": {
+      "ad": "Kurban Bayramı · 4. Gün",
+      "gece": false,
+      "tebrik": "Bayramınız mübarek olsun",
+      "nedir": "Kurban Bayramı'nın dördüncü ve son günü, Zilhicce'nin 13. günü. Bugün kurban kesilmez. Arefe sabahı başlayan teşrik tekbirleri, bugün ikindi namazının ardından son kez getirilir; toplam 23 vakit sürer.",
+      "manevi": "Bayramın son günü: şükür ve dua. Kurbanın öğrettiği teslimiyet, cömertlik ve paylaşma duygusunu bayramdan sonra da yaşatmak dileğiyle.",
+      "url": "https://tr.wikipedia.org/wiki/Kurban_Bayram%C4%B1"
+    },
+    "hicri_yilbasi": {
+      "ad": "Hicri Yılbaşı",
+      "gece": false,
+      "tebrik": "Hicri yeni yılınız hayırlı olsun",
+      "nedir": "Bugün Muharrem ayının ilk günü, yeni Hicri yılın başlangıcı. Hicri takvim, Peygamberimiz'in 622 yılında Mekke'den Medine'ye hicretini başlangıç kabul eder. Bu takvim Hz. Ömer'in halifeliği döneminde resmî olarak kullanılmaya başlandı.",
+      "manevi": "Hicret, iyilik uğruna fedakârlığın ve yeni bir başlangıcın sembolüdür. Yeni yıla girerken geçen yılın muhasebesini yapmak, kötü alışkanlıkları bırakmak ve hayırlı niyetler edinmek için güzel bir gün.",
+      "url": "https://tr.wikipedia.org/wiki/Hicr%C3%AE_takvim"
+    },
+    "asure": {
+      "ad": "Aşure Günü",
+      "gece": false,
+      "tebrik": "Hayırlı Aşureler",
+      "nedir": "Muharrem ayının 10. günü. Peygamberimiz Medine'de bu gün oruç tutmuş ve tutulmasını tavsiye etmiştir; bir gün öncesi veya sonrasıyla birlikte tutulması önerilir. Hicri 61 yılında bu gün Kerbelâ'da Hz. Hüseyin ve yakınları şehit edildi; bu yüzden aynı zamanda bir hüzün günüdür.",
+      "manevi": "Aşure orucu, Kerbelâ şehitlerini rahmetle anmak ve dua etmek. Halk arasında aşure tatlısı pişirip komşularla paylaşmak güzel bir gelenektir; farklı malzemelerin bir kazanda buluşması birlik ve bereketi anlatır.",
+      "url": "https://tr.wikipedia.org/wiki/A%C5%9Fure_G%C3%BCn%C3%BC"
+    },
+    "mevlid": {
+      "ad": "Mevlid Kandili",
+      "gece": true,
+      "tebrik": "Kandiliniz mübarek olsun",
+      "nedir": "Rebîülevvel ayının 12. gecesi. Hz. Muhammed (s.a.v.) 571 yılında, Fil Vakası diye bilinen yılda, bu gece Mekke'de dünyaya geldi. Bu gece Peygamberimiz'in doğumunu anma ve onun hayatını hatırlama gecesidir.",
+      "manevi": "Bu gece salavat getirmek, Peygamberimiz'in hayatını (siyer) okumak, ahlakını örnek almaya niyet etmek ve Mevlid okumak güzel bir gelenektir. Merhamet, doğruluk ve güzel ahlak; onu sevmenin en güzel yolu ona benzemeye çalışmaktır.",
+      "url": "https://tr.wikipedia.org/wiki/Mevlid_Kandili"
+    }
+  }
+}

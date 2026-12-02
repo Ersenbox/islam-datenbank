@@ -13,6 +13,8 @@ for y in range(2025, 2036):
     t = open(f'data/hicri/diyanet/{y}.html', encoding='utf-8', errors='ignore').read()
     for r in re.findall(r'<tr.*?</tr>', t, re.S):
         c = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', r, re.S)]
+        if len(c) >= 7:  # 2028+: kandil gecesi "14/15", "11/12 OCAK" -> Diyanet'in ilk günü (kandil akşamı) alınır
+            c = [c[0].split('/')[0].strip(), c[1].split('/')[0].strip()] + c[2:3] + [c[3].split('/')[0].strip()] + [re.sub(r'/[A-ZÇĞİÖŞÜ]+', '', c[4])] + c[5:]
         if len(c) < 7 or not c[0].isdigit() or not c[3].isdigit(): continue
         hd, ha, hy, gd = int(c[0]), c[1].replace(' ', '').upper(), int(c[2]) if c[2].isdigit() else None, int(c[3])
         m = re.match(r'([A-ZÇĞİÖŞÜ]+)\s*-?\s*(\d{4})', c[4].replace(' ', '').upper().replace('-', ' ').strip()) or re.match(r'([A-ZÇĞİÖŞÜ]+)\s*(\d{4})', c[4].upper().replace('-', ' ').replace('  ', ' '))
