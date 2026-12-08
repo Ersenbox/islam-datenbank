@@ -33,8 +33,11 @@ OPEN = re.compile(r'[,;:—–-]\s*["”’)]?\s*$')
 
 def continues(s, a):
     """verse (s, a) does not finish the sentence"""
-    # 2026-12-08: German too; and a text WITHOUT end mark ("By the sun and its brightness") is not finished either
-    return any(OPEN.search(T[(s, a)]) or not CLOSED.search(T[(s, a)]) for T in (EN, TR, DE))
+    # 2026-12-08 (owner "b) evet"): ONLY the Turkish (Diyanet Vakfı) sentence decides – German/English made passages too long
+    # (82:13-16 instead of 82:13-14). A Turkish text without end mark is not finished either.
+    t = TR[(s, a)]
+    # "…öldürüldü? diye." ends with a dot but the main clause of the "when …" chain is still to come (81:9 -> 81:14)
+    return bool(OPEN.search(t) or not CLOSED.search(t) or re.search(r'\bdiye[.!]?\s*$', t))
 
 
 def starts_mid(s, a):
@@ -76,6 +79,8 @@ for o in doc['ayetler']:
     o['bolum_arapca'] = ' '.join(f'{AR[(s, i)]} ﴿{str(i).translate(AR_DIGITS)}﴾' for i in rng) if x != y else AR[(s, a)]
     o['bolum_turkce'] = numbered(TR, s, rng) if x != y else TR[(s, a)]
     o['bolum_almanca'] = numbered(DE, s, rng) if x != y else DE[(s, a)]
+    # 2026-12-08: the German translation may go on with a comma where the Turkish sentence ends -> only the LAST mark becomes "."
+    o['bolum_almanca'] = re.sub(r'[,;:]\s*$', '.', o['bolum_almanca'].rstrip())
     o['bolum_kaynak'] = 'alquran.cloud: quran-uthmani, tr.vakfi (Diyanet Vakfı meali), de.bubenheim; bölüm sınırı: cümle sonu (tr.vakfi + de.bubenheim + en.sahih)'
     o['bolum_meal'] = 'Diyanet Vakfı meali'
     if x != y:

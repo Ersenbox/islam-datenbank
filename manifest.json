@@ -1,13 +1,13 @@
 {
  "name": "islam-datenbank",
- "version": 7,
+ "version": 8,
  "updated": "2026-12-08",
  "files": [
   {
    "path": "data/daily/ayetler.json",
    "count": 365,
-   "bytes": 1424279,
-   "sha256": "294cc6f5dc799040f2f3b7c228adcb4307245a82f8758101c0bb65be637d2e2c"
+   "bytes": 1239364,
+   "sha256": "3c1137da8e62c7b7bd3c591436cd67d5b6bb1e81f70dd416b39bb09e59e61a07"
   },
   {
    "path": "data/daily/dualar.json",
