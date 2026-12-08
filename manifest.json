@@ -1,13 +1,13 @@
 {
  "name": "islam-datenbank",
- "version": 6,
- "updated": "2026-11-03",
+ "version": 7,
+ "updated": "2026-12-08",
  "files": [
   {
    "path": "data/daily/ayetler.json",
    "count": 365,
-   "bytes": 505579,
-   "sha256": "a46d0bddc7085f4aaef1b855ee86afc6d61dfa1de08738cae8ef95f101be9b1a"
+   "bytes": 1424279,
+   "sha256": "294cc6f5dc799040f2f3b7c228adcb4307245a82f8758101c0bb65be637d2e2c"
   },
   {
    "path": "data/daily/dualar.json",
@@ -211,6 +211,12 @@
    "count": 366,
    "bytes": 629462,
    "sha256": "e5ea2a4ef8d2feea09d1fd8e70b0f59034ad7869aea746897f500fd86a291699"
+  },
+  {
+   "path": "data/tarihte_bugun/takvim3.json",
+   "count": 366,
+   "bytes": 1231723,
+   "sha256": "e21c552c74a38de4b651bbb73770163734e491d340918fd9b45d71214b004cbd"
   }
  ],
  "notes": {
