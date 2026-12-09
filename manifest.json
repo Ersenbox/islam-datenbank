@@ -1,7 +1,7 @@
 {
  "name": "islam-datenbank",
- "version": 9,
- "updated": "2026-12-08",
+ "version": 10,
+ "updated": "2026-12-09",
  "files": [
   {
    "path": "data/daily/ayetler.json",
@@ -215,8 +215,8 @@
   {
    "path": "data/tarihte_bugun/takvim3.json",
    "count": 366,
-   "bytes": 1196478,
-   "sha256": "ef779f57eb93232f90194bb603448d57880a873ac0eea3859cf9c052399df0dd"
+   "bytes": 1452792,
+   "sha256": "720526c7b07a6f451c7f796d35aeccbe8fd9add6896f93b4fbeb75de5e443e11"
   }
  ],
  "notes": {

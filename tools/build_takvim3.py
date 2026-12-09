@@ -128,7 +128,7 @@ def build_day(m, d):
     # 2026-12-08: Turkish events rarely name "Türkiye" (e.g. "TBMM … kararlaştırdı") -> prove ALL Turkish candidates first,
     # then TR = text or the start of the proof article names Türkiye / Osmanlı …, the rest = WORLD
     lead = lambda e: re.sub(r'\{\{[^{}]*\}\}|\[\[(Dosya|File|Kategori):[^\]]*\]\]|<[^>]+>', '', e['_lead'])[:400]  # first words of the article
-    is_tr = lambda e: bool(TR_RX.search(e['_hay']) or re.search(r'Türk|Türkiye|Osmanlı', lead(e)))
+    is_tr = lambda e: bool(TR_RX.search(e['_hay']) or re.search(r'Türk|Türkiye|Osmanlı', lead(e)))
     EX_TR = re.compile(B.RULES['tr'][2].pattern + r'|konser|gitarist', re.I)
     full = lambda out: sum(1 for e in out if is_tr(e)) >= MAX + 2 and sum(1 for e in out if not is_tr(e) and not EX_TR.search(e['_hay'])) >= MAX + 3
     proven = prove('tr', m, d, tr, 999, full)
@@ -138,8 +138,8 @@ def build_day(m, d):
         for e in L:
             if ex and ex.search(e['_hay']):
                 continue
-            words = set(re.findall(r'[A-ZÇĞİÖŞÜ][\wçğıöşü]{3,}', e['text']))
-            if any(o['year'] == e['year'] and words & set(re.findall(r'[A-ZÇĞİÖŞÜ][\wçğıöşü]{3,}', o['text'])) for o in out):
+            words = set(re.findall(r'[A-ZÇĞİÖŞÜ][\wçğıöşü]{3,}', e['text']))
+            if any(o['year'] == e['year'] and words & set(re.findall(r'[A-ZÇĞİÖŞÜ][\wçğıöşü]{3,}', o['text'])) for o in out):
                 continue  # the same event twice (feed + day page)
             out.append(e)
             if len(out) >= MAX:
